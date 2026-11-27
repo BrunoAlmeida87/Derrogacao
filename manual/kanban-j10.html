@@ -1,0 +1,66 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Kanban J10</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f2f9;font:16px/1.45 -apple-system,"Segoe UI",Arial,sans-serif;color:#1f2430;width:1400px}
+.w{padding:36px 44px 40px}
+h1{margin:0;font-size:34px;color:#4B0082}.sub{margin:6px 0 24px;color:#5b6372;font-size:18px}
+.q{background:#fff;border-left:8px solid #4B0082;border-radius:10px;padding:16px 22px;font-size:19px;margin-bottom:26px}
+h2{font-size:22px;margin:0 0 12px;color:#4B0082}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:28px}
+.card{background:#fff;border-radius:12px;padding:18px 20px;border-top:6px solid #e0a100;box-shadow:0 1px 4px #0001}
+.card .n{display:inline-block;width:34px;height:34px;border-radius:50%;background:#e0a100;color:#fff;font-weight:700;text-align:center;line-height:34px;margin-right:8px}
+.card h3{margin:0 0 8px;font-size:18px;display:flex;align-items:center}
+.card p{margin:6px 0;font-size:15px}.tag{display:inline-block;background:#fff3d6;border-radius:6px;padding:1px 7px;font-weight:600}
+.flow{display:flex;align-items:center;gap:10px;background:#fff;border-radius:12px;padding:16px 20px;margin-bottom:12px;box-shadow:0 1px 4px #0001}
+.step{flex:1;background:#eef6ff;border:2px solid #2a78d6;border-radius:10px;padding:10px 12px;font-size:14.5px}
+.step b{display:block;color:#1a4f94;margin-bottom:2px}
+.arrow{font-size:26px;color:#2a78d6}
+.lbl{width:130px;font-weight:700;color:#4B0082;font-size:15px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.warn{background:#fff0f0;border-left:8px solid #d33;border-radius:10px;padding:16px 22px;font-size:15.5px}
+.warn h2{color:#b21f1f}.ok{background:#eafaf1;border-left:8px solid #1baf7a;border-radius:10px;padding:16px 22px;font-size:15.5px}
+.ok h2{color:#12805a}code{background:#f0eef7;padding:1px 6px;border-radius:4px;font-size:14px}
+.foot{margin-top:18px;color:#777;font-size:13px}
+</style></head><body><div class="w">
+<h1>Por que a NCR ainda aparece no J10 do Kanban?</h1>
+<p class="sub">Trocar o Marco Atual para J6A não tira a NCR do quadro do J10. O Kanban junta três fontes.</p>
+<div class="q"><b>Em resumo:</b> o Kanban do J10 mostra (1) os itens que estão <b>dentro do relatório J10</b>, (2) as NCRs do banco com <b>Marco Atual = J10</b> e (3) itens de outros relatórios cujo <b>Expiry</b> diz J10. Você mudou só a fonte 2.</div>
+
+<h2>As 3 causas possíveis</h2>
+<div class="row">
+ <div class="card"><h3><span class="n">1</span>Item dentro do relatório J10</h3>
+  <p>Aba <span class="tag">Waiver NCR</span>, relatório J10.</p>
+  <p>Todo item desse relatório entra no Kanban do J10, não importa o Marco Atual. Mudar o Marco Atual <b>não desfaz o vínculo</b>.</p><p><b>Causa mais provável.</b></p></div>
+ <div class="card"><h3><span class="n">2</span>Expiry ainda diz J10</h3>
+  <p>Item de <b>outro</b> relatório com <span class="tag">Waiver Approved Expiry</span> (ou Request Expiry, se o aprovado estiver vazio) = J10.</p>
+  <p>Aparece como cartão "a caminho" do J10.</p></div>
+ <div class="card"><h3><span class="n">3</span>Marco Atual ainda J10</h3>
+  <p>Aba <span class="tag">Banco NCR</span>: alguma NCR ficou para trás.</p>
+  <p>Filtre <b>Marco Atual = J10</b> e confira a lista.</p></div>
+</div>
+
+<h2>Tutorial: o que fazer, passo a passo</h2>
+<div class="flow"><div class="lbl">Causa 3</div>
+ <div class="step"><b>Banco NCR</b>filtro Marco Atual = J10</div><div class="arrow">→</div>
+ <div class="step"><b>Clique na célula</b>Marco Atual</div><div class="arrow">→</div>
+ <div class="step"><b>Escolha J6A</b>(grava sozinho)</div></div>
+<div class="flow"><div class="lbl">Causa 1</div>
+ <div class="step"><b>Waiver NCR</b>abra o relatório J10</div><div class="arrow">→</div>
+ <div class="step"><b>Selecione o item</b>da NCR que mudou de marco</div><div class="arrow">→</div>
+ <div class="step"><b>Excluir</b>(a NCR continua no Banco NCR)</div></div>
+<div class="flow"><div class="lbl">Levar ao J6A</div>
+ <div class="step"><b>+ Novo relatório</b>marco J6A</div><div class="arrow">→</div>
+ <div class="step"><b>Banco NCR</b>botão <b>+ J6A Waiver</b></div><div class="arrow">→</div>
+ <div class="step"><b>Item criado</b>no relatório J6A</div></div>
+<div class="flow"><div class="lbl">Causa 2</div>
+ <div class="step"><b>Waiver NCR</b>abra o item do outro relatório</div><div class="arrow">→</div>
+ <div class="step"><b>Status do waiver</b>Request / Approved Expiry</div><div class="arrow">→</div>
+ <div class="step"><b>Troque J10 por J6A</b></div></div>
+
+<div class="cols" style="margin-top:22px">
+ <div class="warn"><h2>⚠ Cuidado com o nome J6A</h2>
+  O Kanban e o Banco NCR tratam <code>J6A</code> como marco próprio. Mas o cálculo de destino e as abas Fluxos e Painel só leem o <b>número</b>: para eles <code>J6A</code> = <b>J06</b>. Isso pode misturar o J6A com o J06. Testei no código; não testei com os seus dados.</div>
+ <div class="ok"><h2>✔ Como saber se deu certo</h2>
+  Abra o Kanban do J10: as NCRs que mudaram de marco não devem mais aparecer nele. Abra o Kanban do J6A: elas devem estar lá (se o relatório J6A existir ou o Marco Atual for J6A).</div>
+</div>
+<p class="foot">Baseado na leitura do código (kanban.js) e em teste do nome J6A. Não vi os seus dados.</p>
+</div></body></html>
